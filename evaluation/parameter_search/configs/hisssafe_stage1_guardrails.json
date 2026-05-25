@@ -1,0 +1,27 @@
+{
+  "description": "Predefined Stage 1 guardrails for HissSafe wet-mix dose-response. These thresholds are intentionally defined before reading Round 06 results.",
+  "actual_wet_mix_tolerance": 0.02,
+  "benefit_metric": "hf_hiss_active_reduction_db",
+  "cost_metrics": [
+    "dulling_index",
+    "harmonic_energy_retention_score",
+    "transient_retention_score",
+    "hf_energy_retention"
+  ],
+  "guard_sources": {
+    "TS003_distorted_guitar_drone": {
+      "role": "dense musical HF false-positive guard",
+      "min_harmonic_energy_retention_score": 97.0,
+      "min_transient_retention_score": 95.0,
+      "max_dulling_index": 3.0,
+      "max_hf_hiss_active_reduction_db": 1.0
+    }
+  },
+  "prevalidation": {
+    "case_id": "HS001_tape_hiss_44k",
+    "low_wet_candidate_id": "hs001_hisssafe_wet000",
+    "high_wet_candidate_id": "hs001_hisssafe_wet088",
+    "expected_min_metric_delta_db": 0.5,
+    "note": "If the measured delta is below this but listening reports a clear difference, the HF hiss metric is not perceptually aligned."
+  }
+}

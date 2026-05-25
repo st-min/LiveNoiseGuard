@@ -1,0 +1,13 @@
+candidate_id,round_id,case_id,source_role,mode,wet_mix,threshold_db,release_ms,high_band_gain_db,render_name,priority,reason
+hs001_hisssafe_wet000,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.00,hold,hold,hold,hisssafe_wet000.wav,high,bypass-dose anchor for clean hiss
+hs001_hisssafe_wet050,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.50,hold,hold,hold,hisssafe_wet050.wav,high,moderate dose for clean hiss
+hs001_hisssafe_wet072,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.72,hold,hold,hold,hisssafe_wet072.wav,high,current observed default/persisted dose
+hs001_hisssafe_wet088,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.88,hold,hold,hold,hisssafe_wet088.wav,high,max effective HissSafe dose guard
+hh001a_hisssafe_wet000,round_06_hiss_prescription_sweep,HH001a_guitar_harmonics_with_hiss_part01,mixed_hiss_harmonics,hisssafe,0.00,hold,hold,hold,hisssafe_wet000.wav,high,bypass-dose anchor for mixed hiss
+hh001a_hisssafe_wet050,round_06_hiss_prescription_sweep,HH001a_guitar_harmonics_with_hiss_part01,mixed_hiss_harmonics,hisssafe,0.50,hold,hold,hold,hisssafe_wet050.wav,high,moderate dose for mixed hiss
+hh001a_hisssafe_wet072,round_06_hiss_prescription_sweep,HH001a_guitar_harmonics_with_hiss_part01,mixed_hiss_harmonics,hisssafe,0.72,hold,hold,hold,hisssafe_wet072.wav,high,current observed default/persisted dose
+hh001a_hisssafe_wet088,round_06_hiss_prescription_sweep,HH001a_guitar_harmonics_with_hiss_part01,mixed_hiss_harmonics,hisssafe,0.88,hold,hold,hold,hisssafe_wet088.wav,high,max dose to test audible hiss reduction vs HF air loss
+ts003_hisssafe_wet000,round_06_hiss_prescription_sweep,TS003_distorted_guitar_drone,dense_musical_hf_guard,hisssafe,0.00,hold,hold,hold,hisssafe_wet000.wav,high,bypass-dose anchor for dense musical HF guard
+ts003_hisssafe_wet050,round_06_hiss_prescription_sweep,TS003_distorted_guitar_drone,dense_musical_hf_guard,hisssafe,0.50,hold,hold,hold,hisssafe_wet050.wav,high,moderate dose guard for drone air preservation
+ts003_hisssafe_wet072,round_06_hiss_prescription_sweep,TS003_distorted_guitar_drone,dense_musical_hf_guard,hisssafe,0.72,hold,hold,hold,hisssafe_wet072.wav,high,current observed default/persisted dose guard
+ts003_hisssafe_wet088,round_06_hiss_prescription_sweep,TS003_distorted_guitar_drone,dense_musical_hf_guard,hisssafe,0.88,hold,hold,hold,hisssafe_wet088.wav,high,max dose must not dull musical HF texture

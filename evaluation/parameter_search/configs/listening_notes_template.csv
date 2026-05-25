@@ -1,0 +1,2 @@
+candidate_id,case_id,mode,render_name,hiss_reduction_audible_0_5,hf_air_preserved_0_5,attack_preserved_0_5,pumping_or_musical_noise_0_5,preferred_over_bypass,notes
+example_candidate,example_case,hisssafe,hisssafe_wet088.wav,,,,,,short listening note here

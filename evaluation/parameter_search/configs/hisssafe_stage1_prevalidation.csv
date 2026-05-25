@@ -1,0 +1,3 @@
+candidate_id,round_id,case_id,source_role,mode,wet_mix,threshold_db,release_ms,high_band_gain_db,render_name,priority,reason
+hs001_hisssafe_wet000,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.00,hold,hold,hold,hisssafe_wet000.wav,high,bypass-dose anchor for clean hiss
+hs001_hisssafe_wet088,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.88,hold,hold,hold,hisssafe_wet088.wav,high,max effective HissSafe dose guard

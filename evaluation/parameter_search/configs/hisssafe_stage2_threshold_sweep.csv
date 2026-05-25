@@ -1,0 +1,4 @@
+candidate_id,round_id,case_id,source_role,mode,wet_mix,threshold_db,release_ms,high_band_gain_db,render_name,priority,reason
+hs001_hisssafe_wet088_thr_m38,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.88,-38.0,hold,-10.5,hisssafe_wet088_thr_m38.wav,high,current HissSafe threshold baseline at high wet
+hs001_hisssafe_wet088_thr_m30,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.88,-30.0,hold,-10.5,hisssafe_wet088_thr_m30.wav,high,moderately higher absence prior via thresholdDb
+hs001_hisssafe_wet088_thr_m25,round_06_hiss_prescription_sweep,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.88,-25.0,hold,-10.5,hisssafe_wet088_thr_m25.wav,high,max HissSafe threshold aggression allowed by backend clamp

@@ -1,0 +1,3 @@
+candidate_id,round_id,case_id,source_role,mode,wet_mix,threshold_db,release_ms,high_band_gain_db,render_name,priority,reason
+hs001_hisssafe_wet088_hbg_m20,round_12_hisssafe_hfair_energy_ratio_candb,HS001_tape_hiss_44k,clean_hiss_positive_control,hisssafe,0.88,-38.0,hold,-20.0,hisssafe_wet088_hbg_m20.wav,high,Stage 8: CandB HfAir gated by energy ratio — HS001 ratio ~+1.2 dB >> -6 dB threshold so CandB HfAir still active; expect HS001 xi_hf_air unchanged vs Stage 7
+ts003_hisssafe_wet088_hbg_m20,round_12_hisssafe_hfair_energy_ratio_candb,TS003_distorted_guitar_drone,dense_musical_hf_guard,hisssafe,0.88,-38.0,hold,-20.0,hisssafe_wet088_hbg_m20.wav,high,Stage 8 guard: TS003 CandB HfAir blocked by ratio gate (~-16 dB << -6 dB); expect xi_hf_air recovery from 5.07 to >= 6.0

@@ -1,0 +1,16 @@
+# Optional dependencies for extended analysis tools.
+# These are NOT required for run_expression_eval.py.
+
+# Essentia — spectral descriptor extraction for dulling / tone-damage cross-check
+# Used by: evaluation/extract_essentia_descriptors.py
+#
+# Standard installation (Linux / Intel macOS):
+#   pip install essentia
+#
+# Apple Silicon (arm64) — the standard wheel may not be available:
+#   pip install essentia-tensorflow
+#   (includes the core Essentia algorithms plus TensorFlow-based models)
+#
+# If neither installs cleanly, build from source:
+#   https://essentia.upf.edu/installing.html
+essentia
