@@ -7,6 +7,11 @@ JUCE/extras/Projucer/Builds/
 
 # Local caches and generated files
 .cache/
+.venv/
+venv/
+tmp/
+cmake-build-*/
+CMakeUserPresets.json
 __pycache__/
 **/__pycache__/
 *.py[cod]
@@ -31,6 +36,8 @@ evaluation/extra_source_set/
 evaluation/reference/
 evaluation/listening_package/
 evaluation/sanity_output*/
+evaluation/parameter_search/results/
+evaluation/parameter_search/reports/
 *.wav
 *.aif
 *.aiff
@@ -40,3 +47,7 @@ evaluation/sanity_output*/
 *.png
 *.jpg
 *.jpeg
+
+# Curated portfolio images.
+!docs/images/
+!docs/images/live-noise-guard-ui.png
