@@ -42,22 +42,48 @@ env NUMBA_CACHE_DIR=/private/tmp/ampreturn_numba_cache \
 
 Use `--dry-run` before real renders when adding a new config.
 
-## Current HissSafe Status
+## Snapshot Hierarchy
 
-HissSafe has moved beyond simple parameter prescription sweeps. The recent chain:
+This folder preserves experiment history as well as the final capstone snapshot. Stage-numbered
+configuration files are not separate current product versions.
 
-1. Stage 1 wet-mix sweep: wet alone did not solve the HS001/TS003 tradeoff.
-2. Stage 2 `thresholdDb` sweep: non-binding for the core issue.
-3. Stage 3 `highBandGainDb` / floor diagnostics: exposed protection-stack and DD/MMSE bottlenecks.
-4. Candidate B `prevPosteriorSnr` cap: broke DD `xi` feedback but did not fully solve evaluation outcome.
-5. Candidate A-expanded tracker fix: improved flat-HF tracking but exposed TS003 HfAir false positives.
-6. Stage 4 HfAir threshold `0.65`: current operating point.
-7. Stage 5 HfAir threshold `0.62`: failed by collapsing HS001 HfAir tracking.
-8. Stage 6 smoothed HfAir gate: failed due to silence pre-warm and TS003 onset behavior.
+Use the following order when interpreting repository claims:
 
-Current conclusion:
+1. `docs/evaluation/FINAL_EVALUATION_SNAPSHOT.md` — current public result and validation boundary.
+2. `docs/evaluation/stage5l_case_results.csv` — compact case-level Stage 5L routing evidence.
+3. `docs/evaluation/PARAMETER_SEARCH_SUMMARY.md` — method and historical summary.
+4. Stage-numbered configs and scripts — development history and reproducibility scaffolding.
 
-> Scalar `hfAirFlatness` tuning is exhausted. The next HissSafe experiment should use a structural gate, especially HfAir-vs-HfMid energy ratio, for Candidate A-expanded tracker activation.
+## Final Capstone Snapshot
+
+The authoritative capstone result is Stage 5L / Patch K-lite:
+
+| Metric | Value |
+|---|---:|
+| Candidate rows | 74 |
+| Unique rendered cases | 53 |
+| Included or scope-limited cases | 49 |
+| Source-level routing passes | 40/49 |
+| Pass rate | 81.6% |
+| Residual mismatches | 9 |
+| New guard regressions | 0 |
+
+Patch K-lite is a narrow deterministic post-selection predicate. It changed the RM003a
+room-bleed case from a false TailSafe recommendation to Balanced without introducing a new
+guard regression in the evaluated set. It is not the broader, deferred Full Patch K.
+
+## Historical HissSafe Experiment Chain
+
+The included Stage 1-11A configurations document how the current implementation was reached:
+
+1. Wet mix, threshold, and high-band sweeps did not solve the hiss-versus-musical-air trade-off.
+2. Scalar `hfAirFlatness` tuning was exhausted.
+3. HF-air versus HF-mid energy-ratio evidence reduced structured-HF false activation.
+4. Candidate-A hysteresis and conditional upward-slew experiments investigated audible gain-bed instability.
+5. Stage 11A event-aware stabilization became the practical HissSafe freeze candidate, with residual HH001a wobble documented as a limitation.
+6. The later broad-sweep and rule-extraction stages produced bounded runtime rules and Patch K-lite.
+
+These stages are evidence of the engineering process, not competing current claims.
 
 ## Important Metrics
 
@@ -96,16 +122,9 @@ Each row should identify:
 
 See `configs/candidate_schema.md` for the detailed schema.
 
-## Current Next Experiment
+## Public Snapshot Boundary
 
-Do not continue scalar HfAir threshold or smoothing-time sweeps as the primary path.
-
-Next design target:
-
-```text
-Candidate A-expanded HfAir tracker gate =
-    flatness evidence
-    AND energy-ratio / structural evidence
-```
-
-The first question for the next thread is whether existing `FeatureState` / telemetry already exposes HfMid and HfAir energy, or whether a minimal feature/telemetry addition is required.
+The public repository includes scripts and representative candidate configurations, but excludes
+source audio, rendered WAV files, full joined telemetry tables, NPZ arrays, generated plots, and
+listening packages. The compact Stage 5L case table allows the reported routing arithmetic to be
+checked, but it does not make the full audio experiment independently reproducible.

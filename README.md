@@ -2,11 +2,21 @@
 
 > **한국어 요약**
 >
-> LiveNoiseGuard는 험·히스·룸 노이즈를 제어하면서 어택, 서스테인, 공명, 리버브 테일과 드론 같은 저레벨 표현을 보존하는 JUCE/C++ 실시간 오디오 DSP 포트폴리오 프로젝트입니다. 네 가지 보존 중심 처리 모드, 입력 라우팅, 규칙 기반 추천, CPU·텔레메트리 진단, 오프라인 렌더링·CSV 평가 파이프라인을 구현했습니다. 상용 제품이 아닌 검증 가능한 프로토타입이며, 현재 결과와 한계를 함께 공개합니다.
+> LiveNoiseGuard는 기존 노이즈 게이트가 침묵과 낮은 레벨의 리버브 테일·드론·서스테인을 구분하지 못하는 문제에서 출발한 JUCE/C++ 실시간 오디오 DSP 프로젝트입니다. 험·히스를 제어하면서 어택, 공명과 공간적 감쇠를 보존하도록 네 가지 처리 모드, 규칙 기반 추천, 실시간 진단, 오프라인 평가 파이프라인을 단독으로 구현했습니다. 상용 제품이 아닌 캡스톤·포트폴리오용 프로토타입이며, 검증 결과와 한계를 함께 공개합니다.
 
 LiveNoiseGuard is a JUCE/C++ real-time audio plugin prototype for expression-preserving live noise control. It is designed to reduce unwanted hum, hiss, and room noise without treating low-level musical detail as disposable noise.
 
 This is a portfolio prototype, not a commercial audio product or a claim to be the strongest possible denoiser. The internal JUCE target, bundle identifier, and build artifact names still use `AmpReturnNoiseFix`; `LiveNoiseGuard` is the public-facing project name.
+
+## At a Glance
+
+| Item | Scope |
+|---|---|
+| Period | September 2025 - May 2026; capstone completed, repository maintained as a portfolio snapshot |
+| Role | Solo project: planning, DSP architecture, recommendation logic, JUCE implementation, UI/UX, evaluation pipeline, experiments, and report |
+| Main targets | Standalone and VST3; AUv3 build target is included with validation limits documented below |
+| Runtime approach | Deterministic C++ feature analysis, recommendation rules, and mode-specific DSP |
+| Evaluation snapshot | Stage 5L / Patch K-lite: 40/49 source-level routing passes, nine residuals, zero new guard regressions |
 
 ![LiveNoiseGuard main control and diagnostics views](docs/images/live-noise-guard-ui.png)
 
@@ -14,7 +24,9 @@ _Standalone main control view and diagnostic/analysis view._
 
 ## Problem
 
-Live noise control has a difficult trade-off: aggressive suppression can remove noise, but it can also damage the parts of a performance that make it feel natural.
+Traditional noise gates work well when the input is clearly active or silent. Live music also contains a third state: a low-level tail that carries musical information. Reverb decay, sustain bloom, drone, feedback-like resonance, and spatial ambience can sit near the noise floor without being disposable noise.
+
+Aggressive suppression can therefore remove noise while also damaging the parts of a performance that make it feel natural.
 
 The project therefore treats the following as preservation targets:
 
@@ -28,9 +40,9 @@ The design goal is controlled cleanup, not maximum suppression.
 
 ## What I Built
 
-I implemented a deterministic, real-time audio path that combines:
+I designed and implemented the project end to end. The current snapshot combines:
 
-- live FFT-based feature extraction
+- live FFT-based extraction of 15 signal-character features
 - rule-based signal, noise, and over-cleaning risk interpretation
 - explainable mode recommendation and bounded parameter suggestions
 - modular DSP backends with mode-specific preservation policies
@@ -40,6 +52,14 @@ I implemented a deterministic, real-time audio path that combines:
 - a headless renderer and Python evaluation/parameter-search pipeline
 
 Offline optimization and lightweight ML tools are used only to inspect evidence and extract rules. No opaque model runs in the audio callback.
+
+## Key Engineering Work
+
+- **Expression-aware decision design:** mapped hum, hiss, tail, drone, resonance, transient, and HF-structure evidence to four explainable processing policies instead of optimizing a single denoising score.
+- **STFT/OLA fault diagnosis:** traced a Round 3 wet-path level collapse from dry/wet RMS and level-match telemetry to a duplicated inverse-FFT normalization layer, then restored the expected spectral-path scale.
+- **Offline-to-runtime rule translation:** used parameter sweeps and offline ML diagnostics to investigate boundaries, then translated accepted findings into bounded, deterministic runtime predicates.
+- **Separated evidence layers:** evaluated whether the recommender selected the expected safe mode separately from whether rendered audio preserved tails, harmonics, transients, resonance, and HF air.
+- **Observable real-time behavior:** added CPU average/maximum/p95 diagnostics and a fixed-capacity telemetry queue with dropped-frame accounting so failures and tuning decisions could be traced.
 
 ## Core Features
 
@@ -122,6 +142,8 @@ The main implementation boundaries are:
 
 The spectral suppressor is an OM-LSA-inspired practical approximation with online noise tracking. It should not be read as a claim of exact OM-LSA or IMCRA implementation.
 
+Hiss-safe, Tail-safe, and Balanced preallocate their STFT/OLA working buffers during preparation. Telemetry file I/O is also kept outside the audio callback. PEG remains a legacy comparison baseline and has not yet been brought to the same strict allocation-free standard; this boundary is documented rather than hidden.
+
 ## Evaluation
 
 The evaluation pipeline measures both noise control and expression preservation. Its main metrics include:
@@ -148,10 +170,22 @@ The current public snapshot documents the following Stage 5L result:
 | Residual mismatches | 9 |
 | New guard regressions after Patch K-lite | 0 |
 
-The 81.6% figure is a source-level mode-routing pass rate, not an audio-quality score or a generalization claim. It is below the project target of 90%, and synthetic derivatives are included in the current rendered subset.
+The 81.6% figure is a source-level mode-routing pass rate, not an audio-quality score or a generalization claim. A pass means that the modal recommendation matched an accepted primary or secondary safe mode for the case. It is below the project target of 90%, and synthetic derivatives are included in the current rendered subset.
+
+The nine residuals are grouped by the evidence that is still missing:
+
+| Residual group | Cases | Next evidence needed |
+|---|---:|---|
+| Known feature limitation | 3 | Better mains-line concentration and room/body separation |
+| Bowed sustain | 4 | Harmonicity, partial stability, and pitch/modulation structure |
+| Tail-heavy evidence gap | 2 | Additional independent positive and negative tail-heavy sources |
+
+`Guard regression = 0` means that Patch K-lite introduced no newly unsafe guard-case routing within this evaluated set. It does not mean zero errors or prove general safety.
 
 See:
 
+- [Final Evaluation Snapshot](docs/evaluation/FINAL_EVALUATION_SNAPSHOT.md)
+- [Stage 5L Case Results](docs/evaluation/stage5l_case_results.csv)
 - [Parameter Search Summary](docs/evaluation/PARAMETER_SEARCH_SUMMARY.md)
 - [Metric Definitions](docs/evaluation/METRIC_DEFINITIONS.md)
 - [Evaluation Workflow](docs/evaluation/EVALUATION_WORKFLOW.md)
@@ -171,6 +205,16 @@ The project is configured for:
 - default macOS deployment target `26.2`
 
 The plugin uses the sample rate provided by the host. The offline renderer uses the input file's sample rate by default and also accepts an explicit `--sample-rate` option.
+
+### Target validation boundary
+
+| Target | Verified scope |
+|---|---|
+| Standalone | Release build and launch sanity check completed |
+| VST3 | Plugin shell and Release artifact built; broad host-specific validation is not claimed |
+| AUv3 | Build artifact generated; component registration and host validation remain open |
+| Offline renderer | Release renderer rebuilt; four representative Stage 5L cases matched stored renders |
+| Runtime-host equivalence | Initial HS001 capture met length, level, and lag checks; strict correlation/residual equivalence remains open |
 
 ## How to Build
 
@@ -251,6 +295,9 @@ LiveNoiseGuard/
 - The current dataset is limited and includes synthetic derivative cases, so the result is not evidence of broad generalization.
 - Source audio, rendered outputs, and large generated result tables are not published, so the complete evaluation cannot be reproduced from this repository alone.
 - A current-snapshot DAW/Standalone versus offline-renderer equivalence artifact remains an open validation item.
+- AUv3 output exists, but component registration and host validation are not complete.
+- PEG is retained as a comparison baseline and still contains legacy per-block scratch allocation; the strict preallocation claim applies to the main spectral backends, not every path in the repository.
+- Recommendation confidence is an evidence-margin diagnostic. A conservative post-selection guard can change the final recommended mode after the raw evidence ranking.
 - There is no automated C++ unit-test suite; validation has used builds, Standalone/DAW checks, offline rendering, metrics, and controlled listening.
 - The build configuration and artifact names still use the original internal name `AmpReturnNoiseFix`.
 
@@ -258,6 +305,7 @@ LiveNoiseGuard/
 
 Start with:
 
+- [Final Evaluation Snapshot](docs/evaluation/FINAL_EVALUATION_SNAPSHOT.md)
 - [DSP Mode Technical Notes](docs/technical/DSP_MODE_TECHNICAL_NOTES.md)
 - [Feature, Recommendation, and Telemetry](docs/technical/FEATURE_RECOMMENDATION_TELEMETRY.md)
 - [Metric Definitions](docs/evaluation/METRIC_DEFINITIONS.md)

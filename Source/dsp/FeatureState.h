@@ -2,9 +2,10 @@
 
 /// Snapshot of signal-character features, updated once per FFT frame (~43 Hz at 44100/1024).
 ///
-/// These features feed future environment-classification, mode-recommendation,
-/// parameter-range-suggestion, confidence, and "don't over-clean" warning logic.
-/// All values are dimensionless and EMA-smoothed; valid == false until the first frame.
+/// These features feed the current mode recommendation, parameter-range suggestion,
+/// confidence, and "don't over-clean" warning logic.
+/// Most values are normalized and EMA-smoothed; hfAirToHfMidEnergyDb is expressed in dB.
+/// valid == false until the first frame.
 struct FeatureState
 {
     /// Relative power of the hum band (50–200 Hz) vs the wider low-mid band (30–1200 Hz).
@@ -18,12 +19,12 @@ struct FeatureState
     /// High → HissSafe routing; low → bright-but-tonal, don't over-suppress HF.
     float hissLevel = 0.0f;
 
-    /// Diagnostic-only alternative hiss estimate using an upper-mid reference band.
+    /// Alternative hiss estimate using an upper-mid reference band.
     ///
     /// This tests whether the current hissLevel is masked by guitar body energy in the
-    /// 500 Hz–4 kHz reference band. It is logged for evaluation only and must not drive
-    /// routing, recommendation, or HissSafe policy until validated across clean guitar,
-    /// mixed hiss, and dense harmonic/drone sources.
+    /// 500 Hz–4 kHz reference band. It is logged for evaluation and is used only as one
+    /// companion condition in the narrow pure-broadband-hiss recommendation override;
+    /// it must not drive routing by itself.
     float hissLevelAlt = 0.0f;
 
     /// Fraction of recent FFT frames that contained a large positive energy flux
@@ -75,7 +76,7 @@ struct FeatureState
     /// Positive → energy is growing (onset / attack region).
     float decaySlope = 0.0f;
 
-    /// Conservative scaffold score for tail-vs-noise discrimination [0, 1].
+    /// Conservative support score for tail-vs-noise discrimination [0, 1].
     ///
     /// Purpose: distinguish meaningful low-level reverb tails, drones, and ambient
     /// content from broadband noise at a similar energy level.
@@ -87,9 +88,9 @@ struct FeatureState
     ///   3. Zero crossing rate is low — content is tonal, not broadband
     ///   4. Optionally confirmed by negative decaySlope (active decay in progress)
     ///
-    /// Intended use: a support signal for future TailSafe mode recommendation,
-    /// confidence estimation, and "don't over-clean" warning logic.
-    /// It is NOT a final classification decision and should not be used as one.
+    /// Current use: one support signal for TailSafe recommendation, confidence
+    /// estimation, and "don't over-clean" warning logic.
+    /// It is not a final classification decision on its own.
     float tailScore = 0.0f;
 
     /// Persistence of structured, low-ZCR, non-growing musical energy [0, 1].

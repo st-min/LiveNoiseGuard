@@ -33,6 +33,14 @@ Offline optimization is used for exploration and rule extraction. Final runtime 
 | Guard regressions | 0 |
 | LOSO-F diagnostic | 79.0%, guard-FP = 2 |
 
+The routing arithmetic and residual grouping are published in:
+
+- [`FINAL_EVALUATION_SNAPSHOT.md`](FINAL_EVALUATION_SNAPSHOT.md)
+- [`stage5l_case_results.csv`](stage5l_case_results.csv)
+
+The case table is a compact public evidence layer derived from the final Stage 5L routing
+summary. Full telemetry, rendered audio, NPZ arrays, and generated plots remain excluded.
+
 ## Historical Experiment Chain
 
 The older HissSafe rounds are important as design history, but they should not be exposed as the current result:

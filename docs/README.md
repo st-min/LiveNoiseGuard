@@ -9,10 +9,12 @@ This public documentation is intentionally compact. It keeps technical design, e
 
 ## Evaluation
 
+- `evaluation/FINAL_EVALUATION_SNAPSHOT.md` is the current public result, interpretation, and validation boundary.
+- `evaluation/stage5l_case_results.csv` provides the compact case-level arithmetic behind the 40/49 routing result.
 - `evaluation/METRIC_DEFINITIONS.md` defines the expression-preservation and noise-control metrics.
 - `evaluation/EVALUATION_WORKFLOW.md` describes the offline render/evaluate/ingest loop.
 - `evaluation/PARAMETER_SEARCH_SUMMARY.md` summarizes the parameter-search workflow.
-- `evaluation/EVALUATION_PROTOCOL.md` is the broader evaluation protocol snapshot.
+- `evaluation/EVALUATION_PROTOCOL.md` is the broader methodology reference; it is not the current status source.
 
 ## UI
 
