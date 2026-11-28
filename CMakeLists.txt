@@ -11,8 +11,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_subdirectory(JUCE)
 
 juce_add_plugin(AmpReturnNoiseFix
-    COMPANY_NAME "SeungminBaek"
-    BUNDLE_ID    com.seungmin.AmpReturnNoiseFix
+    COMPANY_NAME "st-min"
+    BUNDLE_ID    com.stmin.AmpReturnNoiseFix
     IS_SYNTH     FALSE
     NEEDS_MIDI_INPUT  FALSE
     NEEDS_MIDI_OUTPUT FALSE

@@ -49,5 +49,9 @@ evaluation/parameter_search/reports/
 *.jpeg
 
 # Curated portfolio images.
+!assets/
+!assets/*.png
+!assets/*.jpg
+!assets/*.jpeg
 !docs/images/
 !docs/images/live-noise-guard-ui.png
