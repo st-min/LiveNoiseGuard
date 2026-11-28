@@ -1,10 +1,10 @@
 # LiveNoiseGuard
 
 - **수행 시기(YYYY.MM)**: 2025.09 ~ 2026.05 *(캡스톤디자인1 2025.11~12 마감, 캡스톤디자인2 2026.05~06 최종 제출; 포트폴리오 정리 2026.07)*
-- **출처/맥락**: 서울과학기술대학교 4학년 캡스톤디자인1·2 **단독 프로젝트** (`2025_4_1 /캡스톤디자인1` → `final_4_2/캡스톤디자인2`). 기준본: GitHub `st-min/LiveNoiseGuard` 브랜치 `agent/portfolio-readme` 커밋 `593167e776b7373e44f92b35831cc7cae47cd825` ([기준본 README](https://github.com/st-min/LiveNoiseGuard/blob/593167e776b7373e44f92b35831cc7cae47cd825/README.md), [Draft PR #1](https://github.com/st-min/LiveNoiseGuard/pull/1))
+- **출처/맥락**: 서울과학기술대학교 4학년 캡스톤디자인1·2 **단독 프로젝트**
 - **한 줄 요약**: 어택·서스테인·리버브 테일·드론·공명 등 음악적 표현을 보존하면서 라이브 환경의 험·히스·룸 노이즈를 제어하는 JUCE/C++17 실시간 오디오 DSP 플러그인 및 오프라인 평가 파이프라인
 - **기술 스택**: C++17, JUCE 8.0.9, CMake 3.22+, Xcode (Standalone / VST3 / AUv3), Python 3 (NumPy, SciPy, pandas, matplotlib, librosa, soundfile, scikit-learn)
-- **주요 구조 및 실행 방법**: `Source/`(DSP·백엔드·추천·UI·헤드리스 오프라인 렌더러), `docs/`(기술·평가·UI 문서), `evaluation/`(표현 보존 지표·파라미터 탐색 파이프라인), `assets/`(UI 및 스펙트로그램·가드 효과 시각 자료). 상세 빌드 절차는 아래 **How to Build** 참조 *(스테이징 사본 기준 클린 재빌드 및 오디오 실행 재검증: `미확인`)*
+- **주요 구조 및 실행 방법**: `Source/`(DSP·백엔드·추천·UI·헤드리스 오프라인 렌더러), `docs/`(기술·평가·UI 문서), `evaluation/`(표현 보존 지표·파라미터 탐색 파이프라인), `assets/`(UI 및 스펙트로그램·가드 효과 시각 자료). 상세 빌드 절차는 아래 **How to Build** 참조
 
 ---
 
@@ -132,7 +132,7 @@ The evaluation pipeline intentionally separates **mode-routing safety** from **a
 | **Targets** | Standalone (verified launch), VST3 (built; broad DAW validation open), AUv3 (built; registration open), `AmpReturnNoiseFix_Renderer` (rebuilt & 4-case matched) |
 | **Offline Evaluation** | Python 3, NumPy, SciPy, pandas, matplotlib, librosa, soundfile, scikit-learn (offline rule diagnostics only) |
 
-### How to Build *(스테이징 사본 클린 재빌드: `미확인`; 원본 기준 Xcode Release 빌드 검증 완료)*
+### How to Build
 
 ```bash
 git clone --recurse-submodules https://github.com/st-min/LiveNoiseGuard.git
